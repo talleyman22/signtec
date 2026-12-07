@@ -1,5 +1,6 @@
 :root {
   --navy: #0c2340;
+  --band: #244f91; /* header glow blue, darkened 20% */
   --navy-mid: #143c6c;
   --navy-soft: #1a4a7a;
   --gold: #c99700;
@@ -171,9 +172,7 @@ a:hover {
 
 /* Hero */
 .hero {
-  background:
-    linear-gradient(135deg, rgba(12, 35, 64, 0.94) 0%, rgba(20, 60, 108, 0.9) 55%, rgba(12, 35, 64, 0.95) 100%),
-    radial-gradient(ellipse 80% 60% at 90% 20%, rgba(201, 151, 0, 0.18), transparent 55%);
+  background: var(--band);
   color: var(--white);
   padding: 4.5rem 0 4rem;
   border-bottom: 3px solid var(--gold);
@@ -288,7 +287,7 @@ main {
 }
 
 .section-navy {
-  background: var(--navy);
+  background: var(--band);
   color: var(--white);
 }
 
@@ -533,7 +532,7 @@ main {
 
 /* Page hero (inner) */
 .page-hero {
-  background: var(--navy);
+  background: var(--band);
   color: var(--white);
   padding: 2.75rem 0 2.25rem;
   border-bottom: 3px solid var(--gold);
