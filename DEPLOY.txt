@@ -49,13 +49,11 @@ HOSTING (recommended: Cloudflare Pages)
   Preview URL: something.pages.dev — send to Scott for Phase 2 review.
 
 
-DNS CUTOVER (Phase 3 — not yet)
+DNS CUTOVER (Phase 3 — live Dec 7, 2026)
 --------------------------------------------------------------------------------
-  1. Site live on Pages (or other host) with HTTPS working on preview
-  2. Kevin: GoDaddy DNS for signtecs.net → point to Cloudflare / host docs
-  3. Scott: approve 2FA text
-  4. Wait for propagation · test https://signtecs.net
-  5. Retire old WordPress host when stable
+  Kevin confirmed signtecs.net DNS points at the Cloudflare worker.
+  https://signtecs.net is the public site. www and http redirect to it.
+  Retire the old WordPress host when it is no longer needed.
 
   Do not store GoDaddy passwords in this folder.
 
@@ -66,4 +64,4 @@ CHECKLIST
   [ ] Web3Forms key for scott@signtecs.net in form-config.js
   [ ] Preview host live (Pages)
   [ ] Scott review (Phase 2)
-  [ ] DNS cutover (Phase 3)
+  [x] DNS cutover (Phase 3) — live Dec 7, 2026
