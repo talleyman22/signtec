@@ -152,7 +152,7 @@ async function postWeb3Forms(body) {
 }
 
 /**
- * Scott is the access-key inbox. Jake is ccemail.
+ * Scott is the access-key inbox. ccEmail is optional and only sent when set.
  * If the plan rejects CC, send once more without it so Scott still gets the request.
  */
 async function submitToWeb3Forms(payload, key) {

@@ -29,8 +29,8 @@ WEB3FORMS → scott@signtecs.net
   5. Submit a test request → confirm email arrives (check spam)
 
   notifyEmail is the inbox on the access key (scott@signtecs.net).
-  ccEmail is sent as Web3Forms ccemail (jake@signtecs.net). CC is a paid
-  Web3Forms feature; the key’s plan must allow it or Jake will not get a copy.
+  No CC. Copying a second address is a paid Web3Forms feature (Pro, about
+  $149/year). Left on Scott only as of Dec 7, 2026.
 
 
 HOSTING (recommended: Cloudflare Pages)
