@@ -28,8 +28,9 @@ WEB3FORMS → scott@signtecs.net
   4. Redeploy
   5. Submit a test request → confirm email arrives (check spam)
 
-  notifyEmail in form-config is documentation only; Web3Forms routes by the key’s
-  registered address — key must be created for scott@signtecs.net.
+  notifyEmail is the inbox on the access key (scott@signtecs.net).
+  ccEmail is sent as Web3Forms ccemail (jake@signtecs.net). CC is a paid
+  Web3Forms feature; the key’s plan must allow it or Jake will not get a copy.
 
 
 HOSTING (recommended: Cloudflare Pages)

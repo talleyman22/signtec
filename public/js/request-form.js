@@ -129,7 +129,47 @@ function buildPayload() {
     referral: document.getElementById("referral").value.trim() || "(not provided)",
     botcheck: form.querySelector('[name="botcheck"]')?.checked ? "1" : "",
   };
+  const cc = (cfg.ccEmail || "").trim();
+  if (cc) data.ccemail = cc;
   return data;
+}
+
+function web3formsMessage(json) {
+  if (!json || typeof json !== "object") return "";
+  if (typeof json.message === "string") return json.message;
+  if (json.body && typeof json.body.message === "string") return json.body.message;
+  return "";
+}
+
+async function postWeb3Forms(body) {
+  const res = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  const json = await res.json().catch(() => ({}));
+  return { ok: res.ok && json.success !== false, json };
+}
+
+/**
+ * Scott is the access-key inbox. Jake is ccemail.
+ * If the plan rejects CC, send once more without it so Scott still gets the request.
+ */
+async function submitToWeb3Forms(payload, key) {
+  const withKey = { ...payload, access_key: key };
+  let result = await postWeb3Forms(withKey);
+  if (!result.ok && withKey.ccemail) {
+    const message = web3formsMessage(result.json);
+    if (/pro|upgrade|plan|cc ?email|not available/i.test(message)) {
+      const scottOnly = { ...withKey };
+      delete scottOnly.ccemail;
+      result = await postWeb3Forms(scottOnly);
+    }
+  }
+  if (!result.ok) {
+    throw new Error(web3formsMessage(result.json) || "Send failed");
+  }
+  return result.json;
 }
 
 brandAssetsSelect?.addEventListener("change", syncBrandAssetsLinkField);
@@ -175,15 +215,7 @@ form?.addEventListener("submit", async (e) => {
   showStatus("info", "Sending your request…");
 
   try {
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...payload, access_key: key }),
-    });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || json.success === false) {
-      throw new Error(json.message || "Send failed");
-    }
+    await submitToWeb3Forms(payload, key);
     try {
       sessionStorage.setItem(
         "signtec_last_request",

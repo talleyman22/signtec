@@ -59,14 +59,34 @@ a:hover {
 
 /* Header */
 .site-header {
-  background: #000;
-  border-bottom: 3px solid var(--gold);
   position: sticky;
   top: 0;
   z-index: 100;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #000010;
+  background-image:
+    radial-gradient(ellipse 38% 150% at 24% 50%, rgba(36, 92, 210, 0.55), rgba(12, 36, 110, 0.22) 46%, transparent 72%),
+    linear-gradient(128deg, transparent 0 6%, rgba(24, 64, 180, 0.0) 6%, rgba(40, 100, 220, 0.5) 16%, transparent 30%),
+    linear-gradient(128deg, transparent 0 22%, rgba(16, 48, 150, 0.0) 22%, rgba(28, 78, 190, 0.4) 34%, transparent 48%),
+    linear-gradient(100deg, #00000e 0%, #000014 38%, #000000 100%);
+  border-bottom: 3px solid var(--gold);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(128deg, transparent 0 10%, rgba(110, 160, 245, 0.28) 20%, transparent 32%),
+    linear-gradient(128deg, transparent 0 26%, rgba(70, 130, 230, 0.2) 36%, transparent 50%);
 }
 
 .header-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -375,9 +395,10 @@ main {
 
 .case-media img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  min-height: 220px;
+  height: 280px;
+  object-fit: contain;
+  object-position: center;
+  background: #0a0a0a;
 }
 
 .case-body {
@@ -429,7 +450,7 @@ main {
 .gallery-item img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   transition: transform 0.35s ease;
   display: block;
