@@ -87,7 +87,7 @@ SEO (shipped Dec 7, 2026)
     - canonical link to https://signtecs.net (home) or the .html URL
     - Open Graph + Twitter summary card
     - LocalBusiness JSON-LD: name, alternate name SignTec, Inc., address,
-      phone +1-319-208-1096, scott@signtecs.net, founding 1990, Burlington,
+      phone +1-319-208-1096, scott@signtecs.net, founding 1996, Burlington,
       Facebook only
   Do not add opening hours, a service radius, or map coordinates unless
   Scott supplies them.
