@@ -1,13 +1,22 @@
 SIGNTEC WEBSITE — DEPLOY & FORM SETUP
-Domain: signtecs.net (GoDaddy — Kevin login; 2FA text → Scott at DNS change)
-Local site: Clients/SignTec/Website/
+Last updated: December 7, 2026
+Public:  https://signtecs.net
+Preview: https://signtec.ninjajoartworks.workers.dev/
+Source:  Clients/SignTec/Website/
+Repo:    D:\ninja jo artworks\repos\signtec\   (github.com/talleyman22/signtec)
 ================================================================================
 
 
 WHAT THIS IS
 --------------------------------------------------------------------------------
-Static HTML/CSS/JS site (no WordPress). NJA is webmaster — edit here, redeploy.
-Theme: navy + gold chrome; logo mark unchanged (white + cyan-blue).
+Static HTML/CSS/JS site. NJA is webmaster. Edit the Website folder, copy into
+the repo public/ folder, then deploy. The live host is a Cloudflare Worker
+named signtec, not Cloudflare Pages and not WordPress.
+
+Theme: navy + gold. Logo mark stays white + cyan #30a5f7. Do not recolor TEC gold.
+Header glow is blue only, behind the wordmark, on a near-black bar.
+Body bands (home hero, inner page heroes, closing band) use --band #244f91.
+Footer stays black. Gold rule under the header stays.
 
 
 LOCAL PREVIEW
@@ -16,52 +25,98 @@ LOCAL PREVIEW
   npx --yes serve -l 5173
   Open http://localhost:5173
 
-  Work request without Web3Forms key: validates and opens confirmation.html?preview=1
-  (no email sent).
+  confirmation.html?preview=1 shows the thank-you page without sending mail.
+
+
+EDIT, THEN DEPLOY
+--------------------------------------------------------------------------------
+  1. Edit Clients/SignTec/Website/
+  2. Copy the changed files into repos/signtec/public/
+     (HTML, css/, js/, assets/, robots.txt, sitemap.xml)
+  3. cd "D:\ninja jo artworks\repos\signtec"
+  4. git add, commit, and git push origin main
+  5. npx wrangler deploy
+     Wrangler on this PC is already logged in as ninjajoartworks@gmail.com.
+     A git push does not publish the site. Deploy does.
+
+  Cloudflare uploads public/ only. Do not set assets.directory to the repo
+  root. That uploads node_modules and fails the 25 MiB limit.
+
+  Do not upload Clients/SignTec/Website/signtec-site.zip. It is stale.
+  Do not store GoDaddy passwords in this folder.
+
+
+WORKER (repos/signtec/src/index.js)
+--------------------------------------------------------------------------------
+  wrangler.jsonc runs this script before static files:
+    main: src/index.js
+    assets.binding: ASSETS
+    assets.run_worker_first: true
+    assets.not_found_handling: 404-page
+  Leave html_handling unset (default auto-trailing-slash).
+  Setting html_handling to "none" makes https://signtecs.net/ return 404.
+
+  The script does two things:
+    - http:// and www.signtecs.net 301 to https://signtecs.net
+    - /page.html stays the public address. /page 301s to /page.html
+      The homepage stays https://signtecs.net/ (not /index.html).
+  workers.dev is not redirected. That URL is the preview.
+
+  Current live version after the Dec 7 SEO pass:
+    725614aa-8d75-460a-bfcf-519b057dd5b6
 
 
 WEB3FORMS → scott@signtecs.net
 --------------------------------------------------------------------------------
-  1. https://web3forms.com — create free key for scott@signtecs.net
-  2. Open js/form-config.js
-  3. Paste key into web3formsAccessKey: "YOUR_KEY_HERE"
-  4. Redeploy
-  5. Submit a test request → confirm email arrives (check spam)
+  Key lives in js/form-config.js (Website and public). The Web3Forms profile
+  for that key delivers to scott@signtecs.net.
+  notifyEmail in that file is scott@signtecs.net. There is no CC.
+  Copying Jake requires Web3Forms Pro (about $149/year). Left off Dec 7, 2026.
+  Dec 7, 2026: Scott confirmed a completed form arrived.
 
-  notifyEmail is the inbox on the access key (scott@signtecs.net).
-  No CC. Copying a second address is a paid Web3Forms feature (Pro, about
-  $149/year). Left on Scott only as of Dec 7, 2026.
+  To send a labeled test, submit from https://signtecs.net/request.html.
+  Shell requests to the Web3Forms API get blocked. Test in a browser.
+  confirmation.html is noindex. Do not add share tags or the business
+  schema block to that page.
 
 
-HOSTING (recommended: Cloudflare Pages)
+SEO (shipped Dec 7, 2026)
 --------------------------------------------------------------------------------
-  Same pattern as ninjajoartworks.com:
+  On index, about, services, portfolio, request, and contact:
+    - Unique title and meta description
+    - canonical link to https://signtecs.net (home) or the .html URL
+    - Open Graph + Twitter summary card
+    - LocalBusiness JSON-LD: name, alternate name SignTec, Inc., address,
+      phone +1-319-208-1096, scott@signtecs.net, founding 1990, Burlington,
+      Facebook only
+  Do not add opening hours, a service radius, or map coordinates unless
+  Scott supplies them.
+  Favicon is assets/logo.jpg with type image/jpeg.
+  robots.txt allows the site and points at sitemap.xml.
+  sitemap.xml lists the six public pages. It does not list confirmation.html.
 
-  A) Dashboard upload
-     Cloudflare → Workers & Pages → Create → Pages → Upload assets
-     Upload entire Website/ folder contents (index.html at root of upload)
-     Project name e.g. signtec
-
-  B) Git (later)
-     Private repo · push Website/ as site root · connect Pages · branch main
-     Build command: (empty) · Output directory: /
-
-  Preview URL: something.pages.dev — send to Scott for Phase 2 review.
+  Still manual, in Google's accounts:
+    - Search Console: verify https://signtecs.net and submit sitemap.xml
+    - Google Business Profile: match the name, address, phone, and website.
+      Set hours only from the shop's real hours. The site does not list them.
 
 
-DNS CUTOVER (Phase 3 — live Dec 7, 2026)
+DNS
 --------------------------------------------------------------------------------
-  Kevin confirmed signtecs.net DNS points at the Cloudflare worker.
+  Live Dec 7, 2026. Kevin confirmed signtecs.net points at this worker.
   https://signtecs.net is the public site. www and http redirect to it.
   Retire the old WordPress host when it is no longer needed.
-
-  Do not store GoDaddy passwords in this folder.
 
 
 CHECKLIST
 --------------------------------------------------------------------------------
   [x] Phase 1 static pages + form UI
-  [ ] Web3Forms key for scott@signtecs.net in form-config.js
-  [ ] Preview host live (Pages)
-  [ ] Scott review (Phase 2)
-  [x] DNS cutover (Phase 3) — live Dec 7, 2026
+  [x] Web3Forms key → scott@signtecs.net. Scott confirmed receipt Dec 7, 2026
+  [x] Worker preview live (Jul 20) and custom domain live (Dec 7)
+  [x] Nov 2026 meeting notes applied Dec 7 (installation focus, photos, header)
+  [x] DNS cutover
+  [x] Canonical host, page tags, and local-business markup
+  [ ] Google Search Console verification + sitemap
+  [ ] Google Business Profile aligned with the site
+  [ ] Retire old WordPress host
+  [ ] Required-field check on the live form (spec still open)
