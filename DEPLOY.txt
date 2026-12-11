@@ -42,7 +42,9 @@ EDIT, THEN DEPLOY
   Cloudflare uploads public/ only. Do not set assets.directory to the repo
   root. That uploads node_modules and fails the 25 MiB limit.
 
-  Do not upload Clients/SignTec/Website/signtec-site.zip. It is stale.
+  Do not upload Clients/SignTec/Website/signtec-site.zip. Keep it. It is the
+  July 20, 2026 snapshot and the archive of the first portfolio photos, in case
+  Scott wants one of them back. The same 53 files are in git commit 78b3b56.
   Do not store GoDaddy passwords in this folder.
 
 
